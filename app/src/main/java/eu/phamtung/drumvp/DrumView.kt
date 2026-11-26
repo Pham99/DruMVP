@@ -24,7 +24,8 @@ fun DrumView(){
                 analysePose = viewModel::detectPose
             )
             CanvasView(
-                landmarks = viewModel.landmarks
+                landmarks = viewModel.landmarks,
+                drums = viewModel.drumCollection.drums
             )
         }
     }

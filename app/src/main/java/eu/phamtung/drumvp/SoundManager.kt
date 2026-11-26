@@ -23,6 +23,8 @@ class SoundManager(context: Context) {
         soundMap["drum2"] = soundPool.load(context, R.raw.tomhigh, 0)
         soundMap["drum3"] = soundPool.load(context, R.raw.normal, 0)
         soundMap["drum4"] = soundPool.load(context, R.raw.tomlow, 0)
+        soundMap["side1"] = soundPool.load(context, R.raw.bell, 0)
+        soundMap["side2"] = soundPool.load(context, R.raw.gong, 0)
 
     }
     fun play(key: String){

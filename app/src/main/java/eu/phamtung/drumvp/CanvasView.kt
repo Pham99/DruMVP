@@ -11,7 +11,7 @@ import androidx.compose.ui.graphics.Color
 import com.google.mediapipe.tasks.components.containers.NormalizedLandmark
 
 @Composable
-fun CanvasView(landmarks: List<NormalizedLandmark>){
+fun CanvasView(landmarks: List<NormalizedLandmark>, drums: List<DrumBase>){
     Canvas(modifier = Modifier.fillMaxSize()) {
         if(landmarks.isEmpty()){
             Log.i("EMPTY", "its empty");
@@ -41,7 +41,17 @@ fun CanvasView(landmarks: List<NormalizedLandmark>){
             )
         }
 
-
+        for(drum in drums){
+            drum.let{
+                val x = it.hitBox.x * size.width
+                val y = it.hitBox.y * size.height
+                drawRect(
+                    color = it.hitBox.color,
+                    topLeft = Offset(x, y),
+                    size = Size( it.hitBox.width * size.width, it.hitBox.height * size.height)
+                )
+            }
+        }
 
         drawLine(
             color = Color.Red,
@@ -61,7 +71,6 @@ fun CanvasView(landmarks: List<NormalizedLandmark>){
                 topLeft = Offset(x, y - 100f),
                 size = Size(200f, 50f)
             )
-
         }
     }
 }

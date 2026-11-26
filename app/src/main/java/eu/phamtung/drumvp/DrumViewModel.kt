@@ -14,12 +14,13 @@ class DrumViewModel(application: Application) : AndroidViewModel(application){
     var landmarks by mutableStateOf<List<NormalizedLandmark>>(emptyList())
         private set
 
+    val drumCollection: DrumCollection = DrumCollection();
     val soundManager: SoundManager = SoundManager(application)
     val hitDetector: HitDetector = HitDetector(soundManager::play)
 
     val poseLandmarker = PoseLandmarkerHelper(application.applicationContext) { image, result ->
         landmarks = result.landmarks().firstOrNull() ?: emptyList()
-        hitDetector.detectHit(landmarks)
+        hitDetector.detectHit(landmarks, drumCollection.drums)
     }
 
     fun detectPose(imageProxy: ImageProxy) {
@@ -27,10 +28,6 @@ class DrumViewModel(application: Application) : AndroidViewModel(application){
             imageProxy,
             true
         )
-    }
-
-    fun playSound(key: String){
-        soundManager.play(key)
     }
 
     override fun onCleared(){
