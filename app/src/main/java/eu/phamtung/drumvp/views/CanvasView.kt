@@ -1,4 +1,4 @@
-package eu.phamtung.drumvp
+package eu.phamtung.drumvp.views
 
 import android.util.Log
 import androidx.compose.foundation.Canvas
@@ -9,6 +9,7 @@ import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Color
 import com.google.mediapipe.tasks.components.containers.NormalizedLandmark
+import eu.phamtung.drumvp.DrumBase
 
 @Composable
 fun CanvasView(landmarks: List<NormalizedLandmark>, drums: List<DrumBase>){
@@ -25,8 +26,8 @@ fun CanvasView(landmarks: List<NormalizedLandmark>, drums: List<DrumBase>){
             val x = it.x() * size.width
             val y = it.y() * size.height
             drawCircle(
-                color = Color.Green,
-                radius = 35f,
+                color = Color.Magenta,
+                radius = 10f,
                 center = Offset(x, y)
             )
         }
@@ -36,7 +37,7 @@ fun CanvasView(landmarks: List<NormalizedLandmark>, drums: List<DrumBase>){
             val y = it.y() * size.height
             drawCircle(
                 color = Color.Cyan,
-                radius = 35f,
+                radius = 10f,
                 center = Offset(x, y)
             )
         }
@@ -51,26 +52,6 @@ fun CanvasView(landmarks: List<NormalizedLandmark>, drums: List<DrumBase>){
                     size = Size( it.hitBox.width * size.width, it.hitBox.height * size.height)
                 )
             }
-        }
-
-        drawLine(
-            color = Color.Red,
-            start = Offset(0f,0f),
-            end = Offset(size.width, size.height)
-        )
-        drum3?.let {
-            val x = it.x() * size.width
-            val y = it.y() * size.height
-            drawCircle(
-                color = Color.Green,
-                radius = 5f,
-                center = Offset(x, y)
-            )
-            drawRect(
-                color = Color.Yellow,
-                topLeft = Offset(x, y - 100f),
-                size = Size(200f, 50f)
-            )
         }
     }
 }

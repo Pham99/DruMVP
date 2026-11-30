@@ -4,7 +4,6 @@ import android.content.Context
 import android.graphics.Bitmap
 import android.graphics.Matrix
 import android.os.SystemClock
-import android.util.Log
 import androidx.camera.core.ImageProxy
 import com.google.mediapipe.framework.image.BitmapImageBuilder
 import com.google.mediapipe.tasks.core.BaseOptions
@@ -14,20 +13,28 @@ import com.google.mediapipe.tasks.vision.poselandmarker.PoseLandmarker
 import kotlin.use
 import androidx.core.graphics.createBitmap
 import com.google.mediapipe.framework.image.MPImage
-import com.google.mediapipe.tasks.vision.core.ImageProcessingOptions
 import com.google.mediapipe.tasks.vision.poselandmarker.PoseLandmarkerResult
 
-class PoseLandmarkerHelper(var context: Context, val onProcessedFrame: (MPImage, PoseLandmarkerResult) -> Unit){
+class PoseLandmarkerHelper(
+    var context: Context,
+    val config: PoseConfig,
+    val onProcessedFrame: (MPImage, PoseLandmarkerResult) -> Unit
+){
     var poseLandmarker: PoseLandmarker? = null
 
     fun Init() {
+        val delegate = if (config.useGpu) Delegate.GPU else Delegate.CPU
+
         val baseOptions = BaseOptions.builder()
-            .setDelegate(Delegate.GPU)
-            .setModelAssetPath("pose_landmarker_lite.task")
+            .setDelegate(delegate)
+            .setModelAssetPath(config.modelAsset.assetPath)
             .build()
         val options = PoseLandmarker.PoseLandmarkerOptions.builder()
             .setBaseOptions(baseOptions)
             .setRunningMode(RunningMode.LIVE_STREAM)
+            .setMinPoseDetectionConfidence(config.minDetectionConfidence)
+            .setMinPosePresenceConfidence(config.minPresenceConfidence)
+            .setMinTrackingConfidence(config.minTrackingConfidence)
             .setResultListener { result, imageProxy ->
                 onProcessedFrame(imageProxy, result)
             }.build()

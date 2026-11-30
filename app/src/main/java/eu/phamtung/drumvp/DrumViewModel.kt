@@ -1,7 +1,6 @@
 package eu.phamtung.drumvp
 
 import android.app.Application
-import android.util.Log
 import androidx.camera.core.ImageProxy
 import androidx.compose.runtime.mutableStateOf
 import androidx.lifecycle.AndroidViewModel
@@ -17,8 +16,9 @@ class DrumViewModel(application: Application) : AndroidViewModel(application){
     val drumCollection: DrumCollection = DrumCollection();
     val soundManager: SoundManager = SoundManager(application)
     val hitDetector: HitDetector = HitDetector(soundManager::play)
+    val configStorage: PoseConfigStorage = PoseConfigStorage(application)
 
-    val poseLandmarker = PoseLandmarkerHelper(application.applicationContext) { image, result ->
+    val poseLandmarker = PoseLandmarkerHelper(application.applicationContext, configStorage.load()) { image, result ->
         landmarks = result.landmarks().firstOrNull() ?: emptyList()
         hitDetector.detectHit(landmarks, drumCollection.drums)
     }

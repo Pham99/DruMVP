@@ -1,4 +1,4 @@
-package eu.phamtung.drumvp
+package eu.phamtung.drumvp.views
 
 import android.util.Range
 import android.view.Surface
@@ -14,6 +14,7 @@ import androidx.camera.core.resolutionselector.ResolutionStrategy
 import androidx.camera.lifecycle.ProcessCameraProvider
 import androidx.camera.view.PreviewView
 import android.hardware.camera2.CaptureRequest;
+import android.util.Size
 import androidx.camera.core.ImageProxy
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.runtime.Composable
@@ -39,6 +40,7 @@ fun CameraView(analysePose: (ImageProxy) -> Unit){
             val previewView = PreviewView(ctx).apply {
                 scaleType = PreviewView.ScaleType.FIT_CENTER
                 implementationMode = PreviewView.ImplementationMode.PERFORMANCE
+                keepScreenOn = true
             }
             val executor = ContextCompat.getMainExecutor(ctx)
 
@@ -47,7 +49,8 @@ fun CameraView(analysePose: (ImageProxy) -> Unit){
 
                 val resolutionSelector = ResolutionSelector.Builder()
                     .setAspectRatioStrategy(AspectRatioStrategy.RATIO_4_3_FALLBACK_AUTO_STRATEGY)
-                    .setResolutionStrategy(ResolutionStrategy(android.util.Size(640,480),
+                    .setResolutionStrategy(ResolutionStrategy(
+                        Size(640,480),
                         ResolutionStrategy.FALLBACK_RULE_CLOSEST_HIGHER_THEN_LOWER))
                     .build()
 

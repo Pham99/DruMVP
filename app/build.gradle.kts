@@ -64,4 +64,6 @@ dependencies {
     implementation(libs.tasks.vision)
 
     implementation(libs.androidx.lifecycle.viewmodel.compose)
+
+    implementation(libs.androidx.navigation.compose)
 }

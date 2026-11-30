@@ -46,7 +46,7 @@ class Drum(sound: String, hitBox: HitBox) : DrumBase(sound, hitBox) {
             }
             activeAppendages = activeAppendages or ap.id
         } else {
-            activeAppendages = activeAppendages xor ap.id
+            activeAppendages = activeAppendages and ap.id.inv()
         }
     }
     override fun PlayDrums(hands: Hands, playSound: (String) -> Unit){

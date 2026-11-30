@@ -1,4 +1,4 @@
-package eu.phamtung.drumvp
+package eu.phamtung.drumvp.views
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
@@ -10,9 +10,11 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.lifecycle.viewmodel.compose.viewModel
+import androidx.navigation.NavHostController
+import eu.phamtung.drumvp.DrumViewModel
 
 @Composable
-fun DrumView(){
+fun DrumView(navController: NavHostController) {
     val viewModel: DrumViewModel = viewModel()
     Box(modifier = Modifier.background(Color.Black)
         .wrapContentSize(Alignment.Center)) {
